@@ -1,8 +1,8 @@
-// app.js — UI orchestration for The One Level Markdown Maker
+// app.js — UI orchestration for The One Level Markdown Studio
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.6.0';
+  const APP_VERSION = '0.7.0';
 
   // ── DOM refs ──────────────────────────────────────────────────────────────
   const dropZone    = document.getElementById('drop-zone');
@@ -38,7 +38,7 @@
 
   // ── Init ──────────────────────────────────────────────────────────────────
   footerVer.textContent = `v${APP_VERSION}`;
-  document.getElementById('print-version').textContent = `Markdown Maker v${APP_VERSION}`;
+  document.getElementById('print-version').textContent = `Markdown Studio v${APP_VERSION}`;
   if (dlBtn && !location.protocol.startsWith('http')) dlBtn.style.display = 'none';
   if (window.__KOFI_CUP_B64__) {
     kofiCup.src = `data:image/png;base64,${window.__KOFI_CUP_B64__}`;

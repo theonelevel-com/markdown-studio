@@ -1,7 +1,7 @@
-// sw.js — service worker for Markdown Maker (PWA)
+// sw.js — service worker for Markdown Studio (PWA)
 // Cache name is stamped with the app version at build time so a new deploy
 // invalidates the old cache and triggers the in-app "New version" toast.
-const CACHE = 'markdown-maker-__VERSION__';
+const CACHE = 'markdown-studio-__VERSION__';
 const SHELL = [
   './',
   './index.html',

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// build.js — assembles dist/markdown-maker.html (single file) and dist/web/ (PWA bundle)
+// build.js — assembles dist/markdown-studio.html (single file) and dist/web/ (PWA bundle)
 // Run once with internet; the output works forever offline.
 'use strict';
 
@@ -144,7 +144,7 @@ function buildTesseractWorkerBlob(workerSrc, coreJsSrc) {
     .replace(/importScripts\s*\([^)]*corePath[^)]*\);?/g, '/* core inlined */');
 
   const preamble = `
-/* === OFFLINE PREAMBLE (The One Level Markdown Maker) === */
+/* === OFFLINE PREAMBLE (The One Level Markdown Studio) === */
 (function() {
   function _b64ToArr(b64) {
     var raw = atob(b64), buf = new ArrayBuffer(raw.length), view = new Uint8Array(buf);
@@ -260,7 +260,7 @@ async function downloadQuicksand() {
 // ── Main ──────────────────────────────────────────────────────────────────
 
 async function main() {
-  log('\n🔨  The One Level Markdown Maker — build\n');
+  log('\n🔨  The One Level Markdown Studio — build\n');
 
   // 1. Install npm deps
   if (!fs.existsSync(path.join(NM, 'pdfjs-dist'))) {
@@ -389,7 +389,7 @@ window.__KOFI_CUP_B64__     = ${jsStr(kofiCupB64)};
     .replace('<!-- INJECT:APP -->',                inlineScript(appJs));
 
   // 10a. Standalone single file (open from disk; SW self-disables on file://)
-  const outPath = path.join(DIST, 'markdown-maker.html');
+  const outPath = path.join(DIST, 'markdown-studio.html');
   fs.writeFileSync(outPath, template, 'utf8');
 
   // 10b. Deployable PWA bundle in dist/web/
@@ -424,8 +424,8 @@ window.__KOFI_CUP_B64__     = ${jsStr(kofiCupB64)};
   log(`\n✅  Built:`);
   log(`    Single file : ${outPath} (${sizeMB} MB)`);
   log(`    PWA bundle  : ${WEB}/  (deploy this folder)`);
-  log('\n📌  Single file: open dist/markdown-maker.html — no server needed.');
-  log('📌  Hosted PWA:  npx wrangler pages deploy dist/web --project-name markdown-maker\n');
+  log('\n📌  Single file: open dist/markdown-studio.html — no server needed.');
+  log('📌  Hosted PWA:  npx wrangler pages deploy dist/web --project-name markdown-studio\n');
 }
 
 main().catch(err => { console.error('\n❌ Build failed:', err.message); process.exit(1); });

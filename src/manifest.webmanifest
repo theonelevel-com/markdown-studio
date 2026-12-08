@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Markdown Maker",
-  "short_name": ".md Maker",
+  "name": "Markdown Studio",
+  "short_name": "Markdown Studio",
   "description": "Convert PDF, image, HTML and URLs to clean Markdown — cheaper AI context. Offline, private, installable.",
   "start_url": "./",
   "scope": "./",

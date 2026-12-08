@@ -1,7 +1,7 @@
 {
-  "name": "markdown-maker",
-  "version": "0.6.0",
-  "description": "Offline, installable Markdown Maker — convert PDF, image, HTML & URLs to Markdown",
+  "name": "markdown-studio",
+  "version": "0.7.0",
+  "description": "Offline, installable Markdown Studio — convert PDF, image, HTML & URLs to Markdown",
   "scripts": {
     "build": "node build.js"
   },
